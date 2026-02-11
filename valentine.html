@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For Nkem ❤️</title>
+    <style>
+        body{margin:0;padding:0;background:linear-gradient(to bottom right,#fff0f5,#ffe6f2);font-family:'Georgia',serif;text-align:center;overflow-x:hidden}
+        .envelope{width:320px;height:220px;background:#ffb6c1;margin:150px auto;position:relative;cursor:pointer;border-radius:10px;box-shadow:0 15px 30px rgba(0,0,0,.2);transition:transform .6s ease}
+        .flap{position:absolute;width:0;height:0;border-left:160px solid transparent;border-right:160px solid transparent;border-bottom:110px solid #ff99aa;top:-110px;left:0;transform-origin:top;transition:transform .8s ease}
+        .open .flap{transform:rotateX(180deg)}
+        .letter{display:none;opacity:0;animation:fadeIn 2s forwards;padding:40px 20px 80px 20px}
+        @keyframes fadeIn{to{opacity:1}}
+        h1{color:#cc0066}
+        p{font-size:20px;max-width:650px;margin:auto;line-height:1.7;color:#444}
+        button{padding:15px 35px;font-size:18px;margin:20px;border:none;border-radius:30px;cursor:pointer}
+        #yes{background-color:#ff3399;color:white}
+        #no{background-color:#888;color:white;position:relative}
+        .heart,.petal{position:absolute;font-size:20px;animation:float 8s linear infinite}
+        .heart{color:#ff4da6}
+        .petal{color:#ff99cc}
+        @keyframes float{0%{transform:translateY(100vh);opacity:0}30%{opacity:1}100%{transform:translateY(-10vh);opacity:0}}
+        .confetti{position:fixed;width:10px;height:10px;top:-10px;animation:fall linear forwards;z-index:9999}
+        @keyframes fall{to{transform:translateY(100vh) rotate(720deg);opacity:0}}
+        .celebration-text{font-size:50px;margin-top:20px}
+        .countdown{font-size:40px;margin-top:30px;color:#ff0066;font-weight:bold}
+        img{width:200px;border-radius:15px;margin:20px 0;box-shadow:0 10px 20px rgba(0,0,0,.2)}
+    </style>
+</head>
+<body>
+<audio id="bgMusic" loop>
+  <source src="https://drive.google.com/uc?export=download&id=1J1c0AS59kUbRgWZjg1EpZIexZDZqWU66" type="audio/mp3">
+</audio>
+<div class="envelope" id="envelope" onclick="openLetter()"><div class="flap"></div></div>
+<div class="letter" id="letterContent">
+<h1 id="typing"></h1>
+<p id="message"></p>
+<img src="https://drive.google.com/uc?export=view&id=1DlCRS17nTCvUpcsP8ux7iWE6qoGNDc00" alt="Obim & Nkem">
+<h1>Will you be my Valentine, Nkem? 💖</h1>
+<button id="yes" onclick="celebrate()">Yes Obim ❤️</button>
+<button id="no" onclick="noDrama()">No 🙈</button>
+</div>
+<script>
+let text1="Nkem ❤️",text2="Deborah Ademiyuwa... from the day you became my Nkem and I became your Obim, love stopped being ordinary. You are my peace, my answered prayer, and my favorite part of every day.";
+let i=0,j=0,noCount=0;
+function openLetter(){document.getElementById("envelope").classList.add("open");document.getElementById("bgMusic").play();setTimeout(()=>{document.getElementById("envelope").style.display="none";document.getElementById("letterContent").style.display="block";typeWriterTitle();startPetals()},800)}
+function typeWriterTitle(){i<text1.length?(document.getElementById("typing").innerHTML+=text1.charAt(i),i++,setTimeout(typeWriterTitle,100)):typeWriterMessage()}
+function typeWriterMessage(){j<text2.length?(document.getElementById("message").innerHTML+=text2.charAt(j),j++,setTimeout(typeWriterMessage,40)):null}
+function noDrama(){noCount++;const noBtn=document.getElementById("no");const responses=["That button is faulty 😌","Maybe your finger slipped 😭","Emotional damage 💔","You’re enjoying this abi? 😂","This is not WAEC. One correct answer 😭","Okay now I’m suspicious 🤨","Why are you chasing rejection like this? 😭","NEPA behavior detected ⚡","Family meeting loading... 😂","You really want stress 😭","You unlocked MAXIMUM STUBBORN MODE 😌"];noCount<=11&&alert(responses[noCount-1]);if(noCount>=6){noBtn.style.position="absolute";noBtn.style.top=Math.random()*80+"vh";noBtn.style.left=Math.random()*80+"vw"}}
+function celebrate(){document.body.innerHTML=`<h1 class="celebration-text">SHE SAID YESSSSS!!! 💍🎉❤️</h1><p style="font-size:22px;">You just made your Obim the happiest man alive ❤️</p><div class="countdown" id="countdown"></div>`;for(let i=0;i<60;i++){let heart=document.createElement("div");heart.className="heart";heart.innerHTML="❤️";heart.style.left=Math.random()*100+"vw";heart.style.animationDuration=(Math.random()*3+3)+"s";document.body.appendChild(heart)}megaCelebration();startCountdown()}
+function megaCelebration(){for(let i=0;i<120;i++){let confetti=document.createElement("div");confetti.className="confetti";confetti.style.left=Math.random()*100+"vw";confetti.style.backgroundColor=["#ff3399","#ff66cc","#ff99cc","#ffffff","#ff0066"][Math.floor(Math.random()*5)];confetti.style.animationDuration=(Math.random()*3+2)+"s";document.body.appendChild(confetti);setTimeout(()=>confetti.remove(),5e3)}}
+function startCountdown(){let count=5,countdownEl=document.getElementById("countdown");countdownEl.innerHTML="Our Forever Starts In... "+count;let interval=setInterval(()=>{count--;count>0?countdownEl.innerHTML="Our Forever Starts In... "+count:(clearInterval(interval),document.body.innerHTML=`<h1 style="color:#cc0066; font-size:50px;">Our Forever Starts Now ❤️💍✨</h1>`)},1e3)}
+function startPetals(){setInterval(()=>{let petal=document.createElement("div");petal.className="petal";petal.innerHTML="🌸";petal.style.left=Math.random()*100+"vw";petal.style.animationDuration=(Math.random()*5+5)+"s";document.body.appendChild(petal);setTimeout(()=>petal.remove(),1e4)},800)}
+</script>
+</body>
+</html>
